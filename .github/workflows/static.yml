@@ -28,8 +28,6 @@ jobs:
         run: |
           mkdir -p public
           cp -R web/. public/
-          mkdir -p public/assets
-          cp -R assets/. public/assets/
 
       - name: Set up Pages
         uses: actions/configure-pages@v5
