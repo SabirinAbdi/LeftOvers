@@ -1,6 +1,7 @@
 # LeftOvers
 
 A small Game Boy collection site with a plate-themed menu. Add your own games, choose cover art, and play in the browser. <img src="https://64.media.tumblr.com/e03611cda1623cbd0f774f985bc79d8e/dfe6b81494fff604-08/s75x75_c1/34d918a97544b212a83e3b17827dc3ce1019947c.gifv" width="32" height="32" alt="Animated pixel-art decoration">
+[Try Demo!](https://sabirinabdi.github.io/LeftOvers/)
 
 ## Play it locally
 
