@@ -1,0 +1,60 @@
+*{box-sizing:border-box}
+@font-face{font-family:"GW Bantley";src:url("assets/fonts/GWBantley-Regular-Trial.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+:root{color-scheme:dark;--ink:#f6f4ef;--muted:#a6a6a6;--button-bg:rgba(12,14,16,.68);--button-rim:rgba(245,245,245,.72);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000000;color:var(--ink)}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+.app-shell{position:relative;width:100%;height:100%;min-height:100dvh;background:#000000;overflow:hidden}
+.library-view{position:absolute;inset:0;display:grid;place-items:center;background:#000000}
+.collection-stage{position:relative;width:min(100vw,calc(100dvh * 1.75));aspect-ratio:1659/948;max-height:100dvh;overflow:hidden;background:#000000;isolation:isolate}
+.plate-art{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.card-stack{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.waiter-hand{position:absolute;left:calc(50% - min(75%,920px));top:50%;width:min(75%,920px);height:auto;z-index:4;opacity:0;pointer-events:none;user-select:none;-webkit-user-drag:none;transform:translate(-115%,-50%);transition:transform 820ms cubic-bezier(.2,.72,.24,1),opacity 160ms ease}
+.hand-reaching .waiter-hand{opacity:1;transform:translate(0,-50%)}
+.game-card{position:absolute;left:50%;top:50%;width:min(16%,25dvh,240px);aspect-ratio:1;transform:translate(-50%,-50%);overflow:hidden;background:#000;border:1px solid rgba(242,242,242,.75);box-shadow:4px 6px 12px rgba(0,0,0,.48);will-change:transform,opacity;pointer-events:auto;cursor:pointer}.game-card:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.cover-art,.cover-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.cover-film{opacity:.7;mix-blend-mode:screen}
+.title-card{position:absolute;inset:0;display:grid;place-items:center;background:#000;color:#fff;padding:9%;text-align:center;font:400 clamp(12px,1.8vw,24px)/1.2 "GW Bantley",cursive;text-transform:lowercase;overflow-wrap:anywhere}
+.enter-from-bottom{animation:enterBottom 360ms cubic-bezier(.2,.76,.25,1) both}
+.enter-from-top{animation:enterTop 360ms cubic-bezier(.2,.76,.25,1) both}
+.leave-to-top{animation:leaveTop 360ms cubic-bezier(.5,0,.8,.25) both}
+.leave-to-bottom{animation:leaveBottom 360ms cubic-bezier(.5,0,.8,.25) both}
+@keyframes enterBottom{from{transform:translate(-50%,calc(-50% + min(16vw,25dvh,240px)));opacity:.9}to{transform:translate(-50%,-50%);opacity:1}}
+@keyframes enterTop{from{transform:translate(-50%,calc(-50% - min(16vw,25dvh,240px)));opacity:.9}to{transform:translate(-50%,-50%);opacity:1}}
+@keyframes leaveTop{to{transform:translate(-50%,calc(-50% - min(16vw,25dvh,240px)));opacity:.12}}
+@keyframes leaveBottom{to{transform:translate(-50%,calc(-50% + min(16vw,25dvh,240px)));opacity:.12}}
+.corner-actions{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;z-index:5}
+.icon-button{width:34px;height:34px;display:grid;place-items:center;padding:0;border-radius:50%;background:var(--button-bg);border:1px solid var(--button-rim);color:#f6f6f6;cursor:pointer;opacity:.76;transition:opacity .16s ease,transform .16s ease,background .16s ease;-webkit-tap-highlight-color:transparent}
+.icon-button:hover,.icon-button:focus-visible{opacity:1;background:rgba(18,20,22,.92);transform:scale(1.06);outline:none}
+.icon-button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cover-button svg{stroke-width:1.35}
+.game-view{position:absolute;inset:0;display:grid;place-items:center;background:#000;z-index:3}
+.control-hint{position:absolute;z-index:2;margin:0;color:rgba(255,255,255,.7);font:11px/1.4 ui-sans-serif,system-ui,sans-serif;letter-spacing:.025em;text-align:center;pointer-events:none}.control-hint span{padding:0 5px;color:rgba(255,255,255,.35)}
+.library-hint{left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);white-space:nowrap}
+.game-hint{left:50%;top:max(52px,calc(env(safe-area-inset-top) + 44px));transform:translateX(-50%);max-width:94vw;white-space:nowrap;font-size:10px}
+.game-topbar{position:absolute;top:max(14px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:center;gap:12px;color:#eee;z-index:2}
+.game-title{font-family:"GW Bantley",cursive;font-weight:400;font-size:19px;text-transform:lowercase;opacity:.9;max-width:65vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.back-button{display:flex;align-items:center;gap:9px;background:rgba(35,35,35,.72);border:1px solid #ffffff35;border-radius:999px;padding:7px 12px;font-size:12px;cursor:pointer}
+.back-button:hover{background:#333}
+kbd{font:inherit;color:#aaa;border:1px solid #ffffff35;border-radius:4px;padding:1px 4px}
+.screen-wrap{width:min(82vw,68dvh,640px);aspect-ratio:10/9;display:grid;place-items:center}
+#screen{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;background:#000;box-shadow:0 0 36px #000}
+.touch-controls{position:absolute;inset:auto 0 max(18px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;padding:0 max(20px,env(safe-area-inset-left)) 0 max(20px,env(safe-area-inset-right));opacity:.32;transition:opacity .18s;pointer-events:none;user-select:none}
+.game-view:hover .touch-controls,.touch-controls:focus-within{opacity:.76}
+.touch-controls button{pointer-events:auto;touch-action:none;background:#1d1e20bb;border:1px solid #ffffff75;color:#eee;box-shadow:0 3px 8px #0008;cursor:pointer}
+.dpad{width:126px;height:126px;position:relative;pointer-events:none}
+.dpad button{position:absolute;width:42px;height:42px;border-radius:9px;font-size:16px}
+.dpad [data-button="up"]{top:0;left:42px}.dpad [data-button="left"]{top:42px;left:0}.dpad [data-button="down"]{top:84px;left:42px}.dpad [data-button="right"]{top:42px;left:84px}
+.face-buttons{display:flex;align-items:center;gap:13px;transform:rotate(-18deg);margin:0 2px 28px}
+.face-buttons button{width:54px;height:54px;border-radius:50%;font-weight:700}
+.face-buttons [data-button="a"]{transform:translateY(-22px)}
+.system-buttons{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);display:flex;gap:12px}
+.system-buttons button{border-radius:999px;padding:7px 13px;font-size:9px;letter-spacing:.12em}
+.curtain{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:10;transition:opacity 420ms ease}
+.curtain.closed{opacity:1}
+.toast{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));z-index:20;transform:translate(-50%,10px);padding:9px 14px;background:#171819ed;border:1px solid #ffffff30;border-radius:999px;font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.boot-error{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:min(520px,90vw);padding:18px 22px;background:#1b0b0b;border:1px solid #a33;border-radius:12px;color:#f5dcdc;text-align:center;z-index:30}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:600px){.game-card{width:min(17%,26dvh,160px)}.game-title{font-size:14px}.library-hint{font-size:9px}.game-hint{top:max(48px,calc(env(safe-area-inset-top) + 40px));font-size:8px}.game-hint span{padding:0 2px}.screen-wrap{width:min(92vw,56dvh)}.touch-controls{opacity:.65}.dpad{transform:scale(.84);transform-origin:bottom left}.face-buttons{transform:scale(.88) rotate(-18deg);transform-origin:bottom right;margin-right:0}.system-buttons{bottom:2px}.back-button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
